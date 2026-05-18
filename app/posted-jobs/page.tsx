@@ -7,6 +7,7 @@ import { JobCard } from '@/components/cards/JobCard';
 import { SearchInput } from '@/components/ui/SearchInput';
 import { JOBS_DATA } from '@/data/mock';
 import { Plus } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 
 export default function PostedJobsPage() {
   const [showAddModal, setShowAddModal] = useState(false);
@@ -25,15 +26,28 @@ export default function PostedJobsPage() {
       />
 
       {/* Search and Filter */}
-      <div className="mb-6 flex gap-4">
+      <div className="mb-4 flex gap-4 flex-wrap justify-between">
         <SearchInput placeholder="Search jobs..." />
-        <button className="px-4 py-3 border border-[#0000003D] rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-          Filter
-        </button>
+        <div className="flex gap-1">
+
+
+          <button className="px-2 py-2 border border-[#0000001F] rounded-[12px] text-sm font-medium text-[#00000099] hover:bg-gray-50 transition-colors">
+            Sort
+          </button>
+          <button className="px-2 py-2 border border-[#0000001F] rounded-[12px] text-sm font-medium text-[#00000099] hover:bg-gray-50 transition-colors flex items-center gap-2">
+            Select Filed
+            <ChevronDown size={14} />
+          </button>
+          <button className="px-2 py-2 border border-[#0000001F] rounded-[12px] text-sm font-medium text-[#00000099] hover:bg-gray-50 transition-colors flex items-center gap-2">
+            Department
+            <ChevronDown size={14} />
+          </button>
+
+        </div>
       </div>
 
       {/* Job Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
         {JOBS_DATA.map((job) => (
           <JobCard key={job.id} job={job} />
         ))}
@@ -41,11 +55,11 @@ export default function PostedJobsPage() {
 
       {/* Add Job Post Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-[12px] w-full max-w-[1151px] max-h-[90vh] overflow-y-auto" style={{ padding: '24px' }}>
-            <div className="flex justify-between items-center mb-8">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-[12px] w-full max-w-[1151px]" style={{ padding: '24px' }}>
+            <div className="flex justify-between items-center mb-6">
               <div>
-                <h2 className="text-2xl font-bold text-black">Poste New Job</h2>
+                <h2 className="text-2xl font-bold text-black">Post New Job</h2>
                 <p className="text-sm text-gray-600">
                   Define a new role for the Finance department
                 </p>
@@ -55,13 +69,13 @@ export default function PostedJobsPage() {
                   setShowAddModal(false);
                   setCurrentStep(1);
                 }}
-                className="text-gray-400 hover:text-gray-600 text-xl"
+                className="text-black bg-gray-200 rounded-full size-8 w-8 h-8 flex items-center justify-center hover:bg-gray-100 "
               >
                 ✕
               </button>
             </div>
 
-            <form className="space-y-8">
+            <form className="space-y-6">
               {/* Step 1: Full Job Details */}
               {currentStep === 1 && (
                 <>
@@ -74,7 +88,7 @@ export default function PostedJobsPage() {
                       <input
                         type="text"
                         placeholder="Assistant Professor"
-                        className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20"
+                        className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20"
                       />
                     </div>
                     <div>
@@ -85,23 +99,23 @@ export default function PostedJobsPage() {
                         type="text"
                         placeholder="About job"
                         maxLength={350}
-                        className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20"
+                        className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20"
                       />
-                      <p className="text-xs text-gray-500 mt-1">max 350words</p>
+                      <p className="text-xs text-gray-500 mt-1">max 350 words</p>
                     </div>
                   </div>
 
-                  {/* Job Type */}
-                  <div>
-                    <label className="block text-sm font-medium text-black mb-3">
-                      Job Type
-                    </label>
-                    <div className="flex gap-3 flex-wrap">
-                      {['Onsite', 'Contract', 'Online', 'Part time'].map(
-                        (type) => (
+                  {/* Job Type and Location */}
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">
+                        Job Type
+                      </label>
+                      <div className="flex gap-3 flex-wrap">
+                        {['Onsite', 'Contract', 'Online', 'Part time'].map((type) => (
                           <label
                             key={type}
-                            className="flex items-center gap-2 px-4 py-3 border border-[#0000003D] rounded-[12px] cursor-pointer hover:border-[#7F0200] transition-colors"
+                            className="flex items-center gap-2 px-4 py-2.5 border border-[#0000003D] rounded-[12px] cursor-pointer hover:border-[#7F0200] transition-colors"
                           >
                             <input
                               type="radio"
@@ -112,98 +126,98 @@ export default function PostedJobsPage() {
                             />
                             <span className="text-sm font-medium text-black">{type}</span>
                           </label>
-                        )
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Location and Department */}
-                  <div className="grid grid-cols-2 gap-6">
-                    <div>
-                      <label className="block text-sm font-medium text-black mb-2">
-                        Department Name
-                      </label>
-                      <select className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20">
-                        <option>Computer Science</option>
-                      </select>
+                        ))}
+                      </div>
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-black mb-2">
                         Location
                       </label>
-                      <select className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20">
-                        <option>Select Campus</option>
-                      </select>
+                      <input
+                        type="text"
+                        placeholder="Enter location"
+                        className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20"
+                      />
                     </div>
                   </div>
 
-                  {/* Subject to Teach and Field of Study */}
+                  {/* Department Name and Field of Study */}
                   <div className="grid grid-cols-2 gap-6">
                     <div>
                       <label className="block text-sm font-medium text-black mb-2">
-                        Subject to Teach
+                        Department Name
                       </label>
-                      <select className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20">
-                        <option>IT Essentials</option>
+                      <select className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20">
+                        <option>Computer Science</option>
                       </select>
                     </div>
                     <div>
                       <label className="block text-sm font-medium text-black mb-2">
                         Field of Study
                       </label>
-                      <select className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20">
-                        <option>Select Field</option>
+                      <input
+                        type="text"
+                        placeholder="Enter field of study"
+                        className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Subject to Teach and Budget of Post */}
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">
+                        Subject to Teach
+                      </label>
+                      <select className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20">
+                        <option>IT Essentials</option>
                       </select>
                     </div>
-                  </div>
-
-                  {/* Budget of Post */}
-                  <div>
-                    <label className="block text-sm font-medium text-black mb-2">
-                      Budget of Post
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="120K to 180K"
-                      className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20"
-                    />
-                  </div>
-
-                  {/* Hiring Mode */}
-                  <div>
-                    <label className="block text-sm font-medium text-black mb-3">
-                      Hiring Mode
-                    </label>
-                    <div className="flex gap-3 flex-wrap">
-                      {['Urgent', 'Normal', 'Closed'].map((mode) => (
-                        <label
-                          key={mode}
-                          className="flex items-center gap-2 px-4 py-3 border border-[#0000003D] rounded-[12px] cursor-pointer hover:border-[#7F0200] transition-colors"
-                        >
-                          <input
-                            type="radio"
-                            name="hiringMode"
-                            value={mode}
-                            defaultChecked={mode === 'Urgent'}
-                            className="w-5 h-5 accent-[#7F0200]"
-                          />
-                          <span className="text-sm font-medium text-black">{mode}</span>
-                        </label>
-                      ))}
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">
+                        Budget of Post
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="120K to 180K"
+                        className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20"
+                      />
                     </div>
                   </div>
 
-                  {/* Academic Qualifications */}
-                  <div>
-                    <label className="block text-sm font-medium text-black mb-3">
-                      Academic Qualifications
-                    </label>
-                    <div className="flex gap-3 flex-wrap">
-                      {['Master in Related Field', 'DAE', 'Certification'].map(
-                        (qual) => (
+                  {/* Hiring Mode and Academic Qualifications */}
+                  <div className="grid grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">
+                        Hiring Mode
+                      </label>
+                      <div className="flex gap-3 flex-wrap">
+                        {['Urgent', 'Normal', 'Closed'].map((mode) => (
+                          <label
+                            key={mode}
+                            className="flex items-center gap-2 px-4 py-2.5 border border-[#0000003D] rounded-[12px] cursor-pointer hover:border-[#7F0200] transition-colors"
+                          >
+                            <input
+                              type="radio"
+                              name="hiringMode"
+                              value={mode}
+                              defaultChecked={mode === 'Urgent'}
+                              className="w-5 h-5 accent-[#7F0200]"
+                            />
+                            <span className="text-sm font-medium text-black">{mode}</span>
+                          </label>
+                        ))}
+                      </div>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-black mb-2">
+                        Academic Qualifications
+                      </label>
+                      <div className="flex gap-3 flex-wrap">
+                        {['Master in Related Field', 'DAE', 'Certification'].map((qual) => (
                           <label
                             key={qual}
-                            className="flex items-center gap-2 px-4 py-3 border border-[#0000003D] rounded-[12px] cursor-pointer hover:border-[#7F0200] transition-colors"
+                            className="flex items-center gap-2 px-4 py-2.5 border border-[#0000003D] rounded-[12px] cursor-pointer hover:border-[#7F0200] transition-colors"
                           >
                             <input
                               type="radio"
@@ -214,8 +228,8 @@ export default function PostedJobsPage() {
                             />
                             <span className="text-sm font-medium text-black">{qual}</span>
                           </label>
-                        )
-                      )}
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </>
@@ -230,8 +244,8 @@ export default function PostedJobsPage() {
                     </label>
                     <textarea
                       placeholder="Add Job Description here...."
-                      rows={5}
-                      className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
+                      rows={3}
+                      className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
                     />
                   </div>
 
@@ -241,8 +255,8 @@ export default function PostedJobsPage() {
                     </label>
                     <textarea
                       placeholder="Add Job Description here...."
-                      rows={5}
-                      className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
+                      rows={4}
+                      className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
                     />
                   </div>
 
@@ -252,8 +266,8 @@ export default function PostedJobsPage() {
                     </label>
                     <textarea
                       placeholder="Add Job Description here...."
-                      rows={5}
-                      className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
+                      rows={4}
+                      className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
                     />
                   </div>
                 </>
@@ -270,7 +284,7 @@ export default function PostedJobsPage() {
                       <input
                         type="text"
                         placeholder="Pick Application deadline here"
-                        className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20"
+                        className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20"
                       />
                     </div>
 
@@ -281,7 +295,7 @@ export default function PostedJobsPage() {
                       <input
                         type="text"
                         placeholder="03"
-                        className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20"
+                        className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20"
                       />
                     </div>
                   </div>
@@ -292,8 +306,8 @@ export default function PostedJobsPage() {
                     </label>
                     <textarea
                       placeholder="Notes Here"
-                      rows={6}
-                      className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
+                      rows={5}
+                      className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
                     />
                   </div>
 
@@ -303,8 +317,8 @@ export default function PostedJobsPage() {
                     </label>
                     <textarea
                       placeholder="Notes Here"
-                      rows={6}
-                      className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
+                      rows={5}
+                      className="w-full px-3 py-2 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-1 focus:ring-[#7F0200] focus:ring-opacity-20 resize-none"
                     />
                   </div>
                 </>
@@ -337,13 +351,12 @@ export default function PostedJobsPage() {
             </form>
 
             {/* Progress indicator */}
-            <div className="flex gap-2 justify-center mt-12">
+            <div className="flex gap-2 justify-center mt-6">
               {[1, 2, 3].map((step) => (
                 <div
                   key={step}
-                  className={`w-10 h-1 rounded-full transition-colors ${
-                    currentStep >= step ? 'bg-[#7F0200]' : 'bg-[#C21E1C0F]'
-                  }`}
+                  className={`w-10 h-1 rounded-full transition-colors ${currentStep >= step ? 'bg-[#7F0200]' : 'bg-[#C21E1C0F]'
+                    }`}
                 ></div>
               ))}
             </div>

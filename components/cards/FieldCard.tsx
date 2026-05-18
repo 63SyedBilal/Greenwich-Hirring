@@ -11,34 +11,36 @@ interface FieldCardProps {
 
 export function FieldCard({ field, onSeeDetail }: FieldCardProps) {
   return (
-    <div className="w-[354px] bg-white border border-[#0000003D] rounded-[12px] p-3 gap-2.5 flex flex-col hover:shadow-md transition-shadow">
-      {/* Header with title and badge */}
-      <div className="flex justify-between items-start">
-        <h3 className="font-semibold text-base text-black flex-1">
-          {field.name}
-        </h3>
+    <div className="w-full w-[404px]  border border-[#0000003D] rounded-[12px] p-3 gap-2 flex flex-col hover:shadow-md transition-shadow bg-white">
+      <div className="pb-3 border-b border-[#0000001F] justify-between flex">
+        {/* Header with title */}
+        <div className="pr-16 min-w-0">
+          <h3 className="font-[700] text-[22px] text-black break-words">{field.name}</h3>
+        </div>
+
+        {/* Badge with count - Top Right */}
         <div
-          className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold text-white"
-          style={{ backgroundColor: 'var(--primary-color)' }}
+          className="w-[49px] h-[49px] rounded-[12px] flex items-center justify-center top-0 right-0"
+          style={{ backgroundColor: '#C21E1C0F' }}
         >
-          {field.count}
+          <span className="font-bold text-[22px] leading-[22px]" style={{ color: '#7F0200' }}>
+            {field.name.charAt(0)}
+          </span>
         </div>
       </div>
 
       {/* Description */}
-      <p className="text-xs text-gray-600 line-clamp-3">
-        {field.description}
-      </p>
+      <p className="text-[16px] text-gray-500 line-clamp-3 mt-2 mb-2">{field.description}</p>
 
       {/* See Detail Button */}
-      <Link href={`/department/${field.departmentId}/field/${field.id}`}>
-        <button
+      <Link href={`/department/${field.departmentId}/field/${field.id}`} className="mt-auto w-full">
+        <div
           onClick={() => onSeeDetail?.(field)}
-          className="w-full h-14 border border-[#0000003D] rounded-[12px] px-4 py-3 flex items-center justify-between hover:bg-gray-50 transition-colors"
+          className="w-full h-14 border border-[#0000003D] rounded-[12px] px-4 py-3 flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer"
         >
-          <span className="text-sm font-medium text-black">See Detail</span>
+          <span className="text-[16px] font-[500] text-black">See Detail</span>
           <ArrowUpRight size={16} className="text-gray-400" />
-        </button>
+        </div>
       </Link>
     </div>
   );

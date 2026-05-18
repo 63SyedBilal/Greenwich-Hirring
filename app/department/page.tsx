@@ -27,16 +27,10 @@ export default function DepartmentPage() {
         }}
       />
 
-      {/* Search and Filter */}
-      <div className="mb-6 flex gap-4">
-        <SearchInput placeholder="Search departments..." />
-        <button className="px-4 py-3 border border-[#0000003D] rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-          Filter
-        </button>
-      </div>
+     
 
       {/* Department Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
         {DEPARTMENTS_DATA.map((dept) => (
           <DepartmentCard key={dept.id} department={dept} />
         ))}
@@ -44,7 +38,7 @@ export default function DepartmentPage() {
 
       {/* Add Department Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-2">
           <div className="bg-white rounded-[12px] w-full max-w-2xl" style={{ padding: '24px' }}>
             <div className="flex justify-between items-center mb-6">
               <div>
@@ -57,7 +51,7 @@ export default function DepartmentPage() {
               </div>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-2xl"
+                className="text-black bg-gray-200 rounded-full size-8 w-8 h-8 flex items-center justify-center hover:bg-gray-100"
               >
                 ✕
               </button>
@@ -67,6 +61,18 @@ export default function DepartmentPage() {
               {/* Step 1: Add New Department */}
               {currentStep === 1 && (
                 <>
+                  <div>
+                    <label className="block text-sm font-medium text-black mb-2">
+                      Select Campus
+                    </label>
+                    <select className="w-full px-4 py-3 border border-[#0000003D] rounded-[12px] focus:outline-none focus:ring-2 focus:ring-[#7F0200] focus:ring-opacity-20">
+                      <option value="">-- Select Campus --</option>
+                      <option value="karachi">Pakistan Karachi Campus</option>
+                      <option value="lahore">Pakistan Lahore Campus</option>
+                      <option value="islamabad">Pakistan Islamabad Campus</option>
+                    </select>
+                  </div>
+
                   <div>
                     <label className="block text-sm font-medium text-black mb-2">
                       Department Name

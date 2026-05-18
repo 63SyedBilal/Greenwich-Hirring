@@ -26,13 +26,13 @@ export default function DashboardPage() {
       <div className="mb-4">
         <div className="flex items-center  mb-4 gap-2">
           <h2 className="text-xl font-bold text-black">Recent Jobs</h2>
-          <button className="px-2 py-1 text-sm border border-[#0000001F] rounded-[12px] font-medium text-gray-700 hover:text-gray-900">
+          <button className="px-2 py-1 text-[14px] border border-[#0000001F] rounded-[12px] font-medium text-gray-700 hover:text-gray-900">
             See Detail
           </button>
         </div>
-        <div className="mb-4 flex gap-4">
+        <div className="mb-4 flex gap-4 justify-between">
           <SearchInput placeholder="Search jobs..." />
-          <button className="px-4 py-3 border border-[#0000003D] rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          <button className="px-4 py-1 border border-[#0000001F] rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
             Filter
           </button>
         </div>
@@ -51,9 +51,9 @@ export default function DashboardPage() {
             See Detail
           </button>
         </div>
-        <div className="mb-4 flex gap-4">
+        <div className="mb-4 flex gap-4 justify-between">
           <SearchInput placeholder="Search users..." />
-          <button className="px-4 py-3 border border-[#0000003D] rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+          <button className="px-4 py-1 border border-[#0000001F] rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
             Filter
           </button>
         </div>

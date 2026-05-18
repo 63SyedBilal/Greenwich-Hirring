@@ -6,6 +6,14 @@ export interface Job {
   description: string;
   initials: string;
   count: number;
+  jobType?: string;
+  location?: string;
+  budget?: string;
+  subjectToTeach?: string;
+  qualifications?: string[];
+  hiringMode?: string;
+  fullDescription?: string;
+  skillsRequired?: string;
 }
 
 export interface Department {
@@ -48,4 +56,16 @@ export interface SidebarItem {
   icon: string;
   label: string;
   href: string;
+}
+
+export interface JobResponse {
+  id: string;
+  applicantName: string;
+  applicantImage: string;
+  appliedFor: string;
+  vacant: string;
+  department: string;
+  email: string;
+  phone: string;
+  cvUrl: string;
 }

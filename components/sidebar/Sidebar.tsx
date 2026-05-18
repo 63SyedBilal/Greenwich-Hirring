@@ -3,24 +3,17 @@
 import { SIDEBAR_ITEMS } from '@/constants/navigation';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import {
-  Home,
-  Building2,
-  Briefcase,
-  MessageSquare,
-  Users,
-  Settings,
-  LogOut,
-} from 'lucide-react';
-import Image from 'next/image';
+import { LogOut } from 'lucide-react';
+import { useMemo } from 'react';
 
-const ICON_MAP: { [key: string]: any } = {
-  dashboard: Home,
-  department: Building2,
-  jobs: Briefcase,
-  responses: MessageSquare,
-  users: Users,
-  settings: Settings,
+// Icons loaded from public files. Use a filename map for fast, deterministic loading.
+const ICON_FILE_MAP: { [key: string]: string } = {
+  dashboard: '/dashboard-icon.png',
+  department: '/department-icon.png',
+  jobs: '/post-job-icon.png',
+  responses: '/job-response-icon.png',
+  users: '/users-icon.png',
+  settings: '/setting-Icon.png',
 };
 
 export function Sidebar() {
@@ -28,18 +21,22 @@ export function Sidebar() {
 
   return (
     <aside
-      className="w-[290px] h-screen bg-[#F5F7F9]  flex flex-col justify-between"
+      className="w-[290px] sticky top-0 h-screen bg-[#F5F7F9] flex flex-col justify-between"
       style={{ padding: '24px 14px' }}
     >
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 mb-8 px-2">
-          <div className="w-10 h-10 bg-red-800 rounded-lg flex items-center justify-center text-white font-bold text-lg">
-            GU
-          </div>
+        <div className="flex items-center gap-3 mb-8 px-2">
+          <img
+            src="/greenwich-logo.png"
+            alt="Greenwich University Logo"
+            width={60}
+            height={60}
+            className="rounded-lg"
+          />
           <div>
-            <p className="text-sm font-bold text-black">Greenwich</p>
-            <p className="text-xs text-gray-600">University</p>
+            <p className="text-lg font-bold">Greenwich</p>
+            <p className="text-lg font-bold -mt-2">University</p>
           </div>
         </div>
 
@@ -60,23 +57,30 @@ export function Sidebar() {
         {/* Navigation */}
         <nav className="flex flex-col gap-2">
           {SIDEBAR_ITEMS.map((item) => {
-            const Icon = ICON_MAP[item.icon];
-            const isActive = pathname === item.href;
+            const isActive =
+              pathname === item.href || pathname === item.href + '/' || pathname.startsWith(item.href + '/');
+
+            const src = ICON_FILE_MAP[item.icon] ?? `/icons/${item.icon}.png`;
 
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={`w-full h-[50px] rounded-[12px] px-3.5 py-3.5 flex items-center gap-3 transition-all ${
-                  isActive
-                    ? 'bg-[#C21E1C1F]'
-                    : 'hover:bg-gray-100'
+                  isActive ? 'bg-[#C21E1C1F]' : 'hover:bg-gray-100'
                 }`}
               >
-                <Icon size={20} className="text-gray-700 flex-shrink-0" />
+                <img
+                  src={src}
+                  alt={item.label}
+                  width={22}
+                  height={22}
+                  className="flex-shrink-0"
+                  loading="eager"
+                />
                 <span
-                  className={`text-sm font-medium ${
-                    isActive ? 'text-red-700' : 'text-gray-700'
+                  className={`text-[14.5px] font-medium ${
+                    isActive ? 'text-red-700' : 'text-black'
                   }`}
                 >
                   {item.label}
@@ -89,7 +93,7 @@ export function Sidebar() {
 
       {/* Footer */}
       <div className="flex flex-col gap-4">
-        <div className="flex items-center gap-3 px-2 pb-4 border-t border-gray-200">
+        <div className="flex items-center gap-3 px-2 pb-4 border-gray-200">
           <div className="w-8 h-8 bg-red-800 rounded-full"></div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-black truncate">

@@ -1,21 +1,32 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { MainLayout } from '@/components/layout/MainLayout';
+import { SectionHeader } from '@/components/layout/SectionHeader';
 import { FieldCard } from '@/components/cards/FieldCard';
 import { SearchInput } from '@/components/ui/SearchInput';
 import { DEPARTMENTS_DATA, FIELDS_DATA } from '@/data/mock';
-import { Plus, ChevronLeft } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
-export default function DepartmentDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default function DepartmentDetailPage({ params }: { params: any }) {
   const [showAddModal, setShowAddModal] = useState(false);
-  const department = DEPARTMENTS_DATA.find((d) => d.id === params.id);
-  const fields = FIELDS_DATA.filter((f) => f.departmentId === params.id);
+
+  // `params` may be a Promise in this Next.js version. Use React.use() to unwrap if available.
+  // Fallback to using `params` directly when running in environments where it's already resolved.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const resolvedParams = (React as any).use ? (React as any).use(params) : params;
+  const paramId = resolvedParams?.id ?? params.id;
+
+  // Resolve department by id, slug, or name for robustness (some links may use name)
+  const departmentById = DEPARTMENTS_DATA.find((d) => d.id === paramId);
+  const paramAsName = decodeURIComponent(String(paramId)).replace(/[-_]/g, ' ').toLowerCase();
+  const departmentByName = DEPARTMENTS_DATA.find((d) => d.name.toLowerCase() === paramAsName);
+  const department = departmentById ?? departmentByName;
+
+  // Determine departmentId to use for filtering fields
+  const departmentId = department ? department.id : paramId;
+  const fields = FIELDS_DATA.filter((f) => f.departmentId === departmentId);
 
   if (!department) {
     return <MainLayout>Department not found</MainLayout>;
@@ -23,41 +34,38 @@ export default function DepartmentDetailPage({
 
   return (
     <MainLayout>
-      {/* Breadcrumb */}
-      <div className="flex items-center gap-2 mb-6">
-        <Link href="/department" className="flex items-center gap-2 text-gray-600 hover:text-black">
-          <ChevronLeft size={20} />
-          <span>Department</span>
-        </Link>
-        <span className="text-gray-400">›</span>
-        <span className="text-black font-semibold">{department.name}</span>
-      </div>
+      {/* Breadcrumb with Add New Fields button on the right */}
+      <div className="flex  justify-between  text-[22px] -mb-4">
+        <div className="flex  gap-2">
+          <Link href="/department" className="text-gray-600 hover:text-black">
+            Department
+          </Link>
+          <span className="text-gray-400">›</span>
+          <span className="text-black font-semibold">{department.name}</span>
+        </div>
 
-      {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-2">
-          <h1 className="text-3xl font-bold text-black">{department.name}</h1>
+        <div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 border border-[#0000003D] rounded-[12px] hover:bg-gray-50"
+            className="flex items-center gap-2 h-[50px] px-4 py-2.5 bg-[#F5F7F9] border border-dashed border-[#0000003D] rounded-[12px] hover:bg-gray-100 transition-colors"
           >
             <Plus size={18} />
-            Add New Fields
+            <span className="text-sm font-medium text-black">Add New Fields</span>
           </button>
         </div>
-        <p className="text-gray-600">{department.description}</p>
       </div>
+      <p className="text-gray-600 w-[500px]">
+        The department seeks a qualified lecturer to teach programming, data structures, and emerging technologies.
+      </p>
+     
 
-      {/* Search and Filter */}
-      <div className="mb-6 flex gap-4">
+      {/* Search */}
+      <div className="mb-4 mt-6">
         <SearchInput placeholder="Search fields..." />
-        <button className="px-4 py-3 border border-[#0000003D] rounded-[12px] text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
-          Filter
-        </button>
       </div>
 
       {/* Fields Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
         {fields.map((field) => (
           <FieldCard key={field.id} field={field} />
         ))}
@@ -65,7 +73,7 @@ export default function DepartmentDetailPage({
 
       {/* Add Field Modal */}
       {showAddModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-30 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-2">
           <div className="bg-white rounded-[12px] w-full max-w-2xl" style={{ padding: '24px' }}>
             <div className="flex justify-between items-center mb-6">
               <div>
@@ -76,7 +84,7 @@ export default function DepartmentDetailPage({
               </div>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-gray-400 hover:text-gray-600 text-2xl"
+                className="text-black bg-gray-200 rounded-full size-8 w-8 h-8 flex items-center justify-center hover:bg-gray-100"
               >
                 ✕
               </button>
@@ -107,7 +115,7 @@ export default function DepartmentDetailPage({
 
               <button
                 type="button"
-                onClick={() => {}}
+                onClick={() => { }}
                 className="w-full h-[50px] border border-[#0000003D] rounded-[12px] text-black font-semibold hover:bg-gray-50 transition-colors"
               >
                 Add more Field

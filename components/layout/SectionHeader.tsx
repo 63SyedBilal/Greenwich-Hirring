@@ -1,7 +1,7 @@
 'use client';
 
 interface SectionHeaderProps {
-  title: string;
+  title?: string;
   subtitle?: string;
   actionButton?: {
     label: string;
@@ -18,8 +18,8 @@ export function SectionHeader({
   return (
     <div className="flex items-start justify-between mb-6">
       <div>
-        <h1 className="text-2xl font-bold text-black">{title}</h1>
-        {subtitle && <p className="text-sm text-gray-600 mt-1">{subtitle}</p>}
+        {title && <h1 className="text-[24px] font-bold text-black">{title}</h1>}
+        {subtitle && <p className="text-[16px] text-gray-600 mt-1">{subtitle}</p>}
       </div>
       {actionButton && (
         <button
